@@ -30,6 +30,21 @@ bun run test
 bun run build
 ```
 
+## Architecture
+
+```mermaid
+flowchart LR
+  Operator[Operator browser] --> SPA[React + Vite workspace]
+  SPA --> Demo[Demo mode: synthetic fixtures]
+  SPA --> OIDC[Live-mode OIDC Authorization Code + PKCE]
+  OIDC --> Keycloak[Local Keycloak realm]
+  SPA --> API[Spring Boot API]
+  API --> DB[(PostgreSQL)]
+  API -. optional, server-side .-> AI[AI gateway]
+```
+
+Demo Mode and Live API Mode are separate paths. The public frontend preview uses synthetic data; the Keycloak/API flow described in the local setup is a development architecture, not a claim of a public production backend.
+
 ## Local backend and Keycloak on Apple Silicon Mac
 
 This Compose setup is for local development only. It runs PostgreSQL, Keycloak in development mode, and the API. Keycloak issues real signed OIDC/JWT tokens from local development users. It is not a production identity deployment.
